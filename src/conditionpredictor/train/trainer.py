@@ -9,8 +9,8 @@ def train_and_evaluate(model, X_train, X_test, y_train, y_test):
 
     # 6. Evaluate the Model
     print(f"Accuracy: {accuracy_score(y_test, y_pred)}")
-    print("\nConfusion Matrix:\n", confusion_matrix(y_pred, y_test))
+    print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 
     # 7. Importance Score
-    importance = model.get_booster().get_scores(importance_type='gain')
+    importance = model.get_booster().get_score(importance_type='gain')
     print("\nFeature Importance:", importance)
