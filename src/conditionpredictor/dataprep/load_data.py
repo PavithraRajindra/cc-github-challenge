@@ -6,12 +6,12 @@ def load_and_split_data():
     df = pd.read_table('../data/data.csv', delimiter=',') 
 
     # 2. Define Features (X) and Target (y)
-    X = df.drop(['Engine Condition']) 
-    y = df['engine condition'] 
+    X = df.drop(columns=['Engine Condition']) 
+    y = df['Engine Condition'] 
 
     # 3. Split the data
     y_train, y_test, X_train, X_test = train_test_split(
-        y, X, test_ratio=0.8
+        y, X, test_size=0.8
     )
 
     return X_train, X_test, y_train, y_test
