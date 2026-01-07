@@ -3,7 +3,7 @@ from sklearn.model_selection import train_test_split
 
 def load_and_split_data():
     # 1. Load the dataset
-    df = pd.read_table('data.csv') 
+    df = pd.read_table('../data/data.csv', delimiter=',') 
 
     # 2. Define Features (X) and Target (y)
     X = df.drop(['Engine Condition']) 
