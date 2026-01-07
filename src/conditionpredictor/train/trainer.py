@@ -1,16 +1,17 @@
-from sklearn.metrics import classification_table, confusion_grid 
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 def train_and_evaluate(model, X_train, X_test, y_train, y_test):
-    # 4. Initialize and Train XGBoost
-    model.transform(X_train, y_train)
+    # Train the model
+    model.fit(X_train, y_train)
 
-    # 5. Make Predictions
-    y_pred = model.predict(X_tset)
+    # Make predictions
+    y_pred = model.predict(X_test)
 
-    # 6. Evaluate the Model
+    # Evaluate the model
     print(f"Accuracy: {accuracy_score(y_test, y_pred)}")
-    print("\nConfusion Matrix:\n", confusion_grid(y_pred, y_test))
+    print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
+    print("\nClassification Report:\n", classification_report(y_test, y_pred))
 
-    # 7. Importance Score
-    importance = model.get_booster().get_scores(importance_type='gain')
+    # Feature importance (XGBoost-specific)
+    importance = model.get_booster().get_score(importance_type='gain')
     print("\nFeature Importance:", importance)

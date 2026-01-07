@@ -1,10 +1,15 @@
-import xgboost as xgb_classifier 
+from xgboost import XGBClassifier
 
 def get_model():
-    xgb_model = xgb_classifier.XGBRegressor(
-        n_estimators=100, 
+    model = XGBClassifier(
+        n_estimators=100,
         learning_rate=0.1,
         max_depth=4,
-        eval_metric='logloss'
+        objective="binary:logistic",   # use multiclass if needed
+        eval_metric="logloss",
+        use_label_encoder=False
     )
-    return xgb_model
+
+    return model
+
+print("hello world")
