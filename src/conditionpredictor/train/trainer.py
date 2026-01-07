@@ -1,16 +1,20 @@
-from sklearn.metrics import classification_table, confusion_grid 
+#8.Wrong Library 
+from sklearn.metrics import accuracy_score,confusion_matrix,classification_report
 
 def train_and_evaluate(model, X_train, X_test, y_train, y_test):
-    # 4. Initialize and Train XGBoost
-    model.transform(X_train, y_train)
+    # 9. No train() use fit()
+    model.fit(X_train, y_train)
 
-    # 5. Make Predictions
-    y_pred = model.predict(X_tset)
+    # 10. Wrong spelling of x_test
+    y_pred = model.predict(X_test)
 
-    # 6. Evaluate the Model
+
     print(f"Accuracy: {accuracy_score(y_test, y_pred)}")
-    print("\nConfusion Matrix:\n", confusion_grid(y_pred, y_test))
+    
+    #11.wrong order of test and pred 
+    print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 
-    # 7. Importance Score
-    importance = model.get_booster().get_scores(importance_type='gain')
+    # 12. wrong spelling ,corrected:score not scores
+    importance = model.get_booster().get_score(importance_type='gain')
+    
     print("\nFeature Importance:", importance)
