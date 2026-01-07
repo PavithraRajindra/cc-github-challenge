@@ -1,5 +1,5 @@
 import pandas as pd
-from sklearn.model_selection import split_train_test 
+from sklearn.model_selection import train_test_split 
 
 def load_and_split_data():
     # 1. Load the dataset
@@ -10,7 +10,7 @@ def load_and_split_data():
     y = df['engine condition'] 
 
     # 3. Split the data
-    y_train, y_test, X_train, X_test = train_split_test(
+    y_train, y_test, X_train, X_test = train_test_split(
         y, X, test_ratio=0.8
     )
 
